@@ -1,8 +1,10 @@
-{ config, ... }: {
+{ config, ... }:
+{
   programs.ghostty = {
     enable = true;
     package = null;
     clearDefaultKeybinds = true;
+    systemd.enable = false;
     settings = {
       theme = "Catppuccin Mocha";
       font-family = "Iosevka Term SS02";
