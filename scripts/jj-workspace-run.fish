@@ -1,7 +1,7 @@
 argparse 'r=' 'n=' -- $argv
 or exit
 
-set ws_dir (mktemp -d)
+set ws_dir (realpath (mktemp -d))
 set ws_id wrun-(shuf -i 1-9999999 -n 1)
 set rev "@-"
 
