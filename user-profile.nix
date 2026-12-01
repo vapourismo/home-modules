@@ -1,4 +1,9 @@
-{ lib, config, ... }:
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 {
   options.ole = {
     profile.packages = lib.mkOption {
@@ -23,26 +28,37 @@
       };
 
     launchd.agents = {
-      upgrade-nix-profile = {
-        enable = true;
-        config = {
-          ProcessType = "Background";
-          ProgramArguments = [
-            "/nix/var/nix/profiles/default/bin/nix"
-            "profile"
-            "upgrade"
-            "--all"
-            "--impure"
-            "--keep-going"
+      upgrade-nix-profile =
+        let
+          upgradeLog = "/tmp/upgrade-nix-profile.log";
+
+          fishExe = lib.getExe pkgs.fish;
+
+          jqEnvPath = lib.makeBinPath [
+            pkgs.jq
+            "/nix/var/nix/profiles/default"
+            "/usr"
+            "/"
           ];
-          StandardErrorPath = "/tmp/upgrade-nix-profile.log.err";
-          StandardOutPath = "/tmp/upgrade-nix-profile.log.out";
-          StartCalendarInterval = {
-            Hour = 12;
-            Minute = 0;
+        in
+        {
+          enable = true;
+          config = {
+            ProcessType = "Background";
+            ProgramArguments = [
+              fishExe
+              "--no-config"
+              "${./scripts/upgrade-nix-profile.fish}"
+            ];
+            EnvironmentVariables.PATH = jqEnvPath;
+            StandardErrorPath = upgradeLog;
+            StandardOutPath = upgradeLog;
+            StartCalendarInterval = {
+              Hour = 12;
+              Minute = 0;
+            };
           };
         };
-      };
     };
   };
 
