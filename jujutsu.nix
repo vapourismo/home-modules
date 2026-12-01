@@ -58,11 +58,13 @@
       ];
       ui.graph.style = "curved";
 
-      ui.pager = "delta";
-      ui.diff-formatter = ":git";
-      merge-tools.delta.diff-expected-exit-codes = [
-        0
-        1
+      ui.diff-formatter = [
+        "difft"
+        "--width=$width"
+        "--color=always"
+        "--context=15"
+        "$left"
+        "$right"
       ];
 
       git.protect-local-branches = true;
