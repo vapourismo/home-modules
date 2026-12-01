@@ -1,2 +1,2 @@
 - Use the `home-manager` CLI to interact with Home Manager configurations.
-- After implementing a feature or fix, ask a fresh agent to review the changes against the original requirements. If the reviewer finds issues, give the requirements and findings to a second fresh agent to address them. Start both agents without prior conversation history.
+- After implementing a feature or fix, ask a fresh agent to review the changes against the original requirements. Critically evaluate each finding against the requirements and the code. If any findings are valid, give those findings and the requirements to a second fresh agent to address them. Start both agents without prior conversation history.
