@@ -5,6 +5,10 @@ return {
         {
             "vapourismo/snacks.nvim",
             opts = {
+                terminal = {
+                    start_insert = false,
+                    auto_insert = false,
+                },
                 styles = {
                     terminal = {
                         max_width = 220,
@@ -58,7 +62,10 @@ return {
         {
             "<D-§>",
             function()
-                require("terminals").toggle({ position = "float" })
+                require("terminals").toggle({
+                    position = "float",
+                    start_insert = true,
+                })
             end,
             mode = { "n", "t", "v", "i" }
         },
