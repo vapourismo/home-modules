@@ -2,6 +2,7 @@
 vim.opt.compatible       = false
 vim.opt.guicursor        = "n-sm-v-ve:block,c-ci-i:ver25,cr-r-o:hor20"
 vim.opt.textwidth        = 100
+vim.opt.linebreak        = true
 vim.opt.wrap             = false
 vim.opt.cursorline       = true
 vim.opt.sessionoptions   = { "curdir", "folds", "blank", "winsize", "winpos" }
