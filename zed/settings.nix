@@ -75,7 +75,7 @@
   semantic_tokens = "combined";
   title_bar = {
     show_branch_status_icon = false;
-    show = false;
+    show = "never";
     show_menus = true;
     show_user_menu = true;
     show_onboarding_banner = true;
