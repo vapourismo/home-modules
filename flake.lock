@@ -80,16 +80,16 @@
     "neovim": {
       "flake": false,
       "locked": {
-        "lastModified": 1795401887,
-        "narHash": "sha256-gekFojMM9cwqlOJajvZxoMyHS4pZS/zKjtvp4aL/fvg=",
+        "lastModified": 1796834463,
+        "narHash": "sha256-eV7Ur/mQdD7X5rk3MNDKn+If/b/e72tuX1P+AM25z6I=",
         "owner": "neovim",
         "repo": "neovim",
-        "rev": "b091c9b0a030d78ec58022491c78489826e2763d",
+        "rev": "16d7f0183c8213197910de9c444f7e918d30cf30",
         "type": "github"
       },
       "original": {
         "owner": "neovim",
-        "ref": "nightly",
+        "ref": "v0.13.0",
         "repo": "neovim",
         "type": "github"
       }

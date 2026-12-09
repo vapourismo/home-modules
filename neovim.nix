@@ -45,7 +45,7 @@ let
     in
     {
       neovim-unwrapped = neovimWithParsers.overrideAttrs {
-        version = "0.13.0-dev";
+        version = "0.13.0";
         src = neovimSrc;
       };
     };

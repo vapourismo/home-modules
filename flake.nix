@@ -8,7 +8,7 @@
     jujutsu.url = "github:jj-vcs/jj/v0.48.0";
     flake-utils.url = "github:numtide/flake-utils";
     neovim = {
-      url = "github:neovim/neovim/nightly";
+      url = "github:neovim/neovim/v0.13.0";
       flake = false;
     };
   };
