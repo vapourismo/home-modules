@@ -77,6 +77,40 @@
 
           extraSpecialArgs = { inherit inputs; };
         };
+
+        gaming = home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages."x86_64-linux";
+
+          modules = [
+            self.homeModules.cargo
+            self.homeModules.common-packages
+            self.homeModules.git
+            self.homeModules.home
+            self.homeModules.jujutsu
+            self.homeModules.mergiraf
+            self.homeModules.neovim
+            self.homeModules.nixpkgs
+            self.homeModules.oyui
+            self.homeModules.telemetry-opt-out
+            self.homeModules.terminal
+
+            (
+              { config, ... }:
+              {
+                home = {
+                  username = "ole";
+                  stateVersion = "26.05";
+                };
+
+                ole = {
+                  sccache = false;
+                };
+              }
+            )
+          ];
+
+          extraSpecialArgs = { inherit inputs; };
+        };
       };
     }
     // flake-utils.lib.eachDefaultSystem (system: {
