@@ -15,12 +15,66 @@
 
   outputs =
     {
-      self,
       nixpkgs,
       home-manager,
       flake-utils,
       ...
     }@inputs:
+    let
+      personalHome = {
+        imports = [
+          ./cargo.nix
+          ./codex.nix
+          ./common-packages.nix
+          ./darwin-defaults.nix
+          ./ghostty.nix
+          ./git.nix
+          ./home.nix
+          ./jujutsu.nix
+          ./mergiraf.nix
+          ./neovim.nix
+          ./nixpkgs.nix
+          ./oyui.nix
+          ./telemetry-opt-out.nix
+          ./terminal.nix
+          ./zed.nix
+        ];
+
+        home = {
+          username = "ole";
+          stateVersion = "26.05";
+        };
+
+        ole = {
+          jj.sshSignKey = "~/.ssh/id_ed25519";
+          sccache = false;
+        };
+      };
+
+      gamingHome = {
+        imports = [
+          ./cargo.nix
+          ./common-packages.nix
+          ./git.nix
+          ./home.nix
+          ./jujutsu.nix
+          ./mergiraf.nix
+          ./neovim.nix
+          ./nixpkgs.nix
+          ./oyui.nix
+          ./telemetry-opt-out.nix
+          ./terminal.nix
+          ./ghostty.nix
+        ];
+
+        home = {
+          username = "ole";
+          stateVersion = "26.05";
+        };
+
+        ole.sccache = false;
+      };
+    in
     {
       homeModules = {
         cargo = import ./cargo.nix;
@@ -44,73 +98,34 @@
       homeConfigurations = {
         personal = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages."aarch64-darwin";
-
-          modules = [
-            self.homeModules.cargo
-            self.homeModules.codex
-            self.homeModules.common-packages
-            self.homeModules.darwin-defaults
-            self.homeModules.ghostty
-            self.homeModules.git
-            self.homeModules.home
-            self.homeModules.jujutsu
-            self.homeModules.mergiraf
-            self.homeModules.neovim
-            self.homeModules.nixpkgs
-            self.homeModules.oyui
-            self.homeModules.telemetry-opt-out
-            self.homeModules.terminal
-            self.homeModules.zed
-
-            {
-              home = {
-                username = "ole";
-                stateVersion = "26.05";
-              };
-
-              ole = {
-                jj.sshSignKey = "~/.ssh/id_ed25519";
-                sccache = false;
-              };
-            }
-          ];
-
+          modules = [ personalHome ];
           extraSpecialArgs = { inherit inputs; };
         };
 
         gaming = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages."x86_64-linux";
-
-          modules = [
-            self.homeModules.cargo
-            self.homeModules.common-packages
-            self.homeModules.git
-            self.homeModules.home
-            self.homeModules.jujutsu
-            self.homeModules.mergiraf
-            self.homeModules.neovim
-            self.homeModules.nixpkgs
-            self.homeModules.oyui
-            self.homeModules.telemetry-opt-out
-            self.homeModules.terminal
-
-            (
-              { config, ... }:
-              {
-                home = {
-                  username = "ole";
-                  stateVersion = "26.05";
-                };
-
-                ole = {
-                  sccache = false;
-                };
-              }
-            )
-          ];
-
+          modules = [ gamingHome ];
           extraSpecialArgs = { inherit inputs; };
         };
+      };
+
+      nixosConfigurations.gaming = nixpkgs.lib.nixosSystem {
+        modules = [
+          ./nixos/gaming
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              extraSpecialArgs = { inherit inputs; };
+              users.ole = gamingHome;
+            };
+
+            # Home activation fetches packages with nix profile add.
+            systemd.services.home-manager-ole = {
+              wants = [ "network-online.target" ];
+              after = [ "network-online.target" ];
+            };
+          }
+        ];
       };
     }
     // flake-utils.lib.eachDefaultSystem (system: {
