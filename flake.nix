@@ -47,20 +47,20 @@
 
           modules = [
             self.homeModules.cargo
+            self.homeModules.codex
             self.homeModules.common-packages
             self.homeModules.darwin-defaults
+            self.homeModules.ghostty
             self.homeModules.git
             self.homeModules.home
             self.homeModules.jujutsu
+            self.homeModules.mergiraf
             self.homeModules.neovim
             self.homeModules.nixpkgs
-            self.homeModules.terminal
-            self.homeModules.mergiraf
-            self.homeModules.telemetry-opt-out
-            self.homeModules.zed
-            self.homeModules.codex
             self.homeModules.oyui
-            self.homeModules.ghostty
+            self.homeModules.telemetry-opt-out
+            self.homeModules.terminal
+            self.homeModules.zed
 
             {
               home = {
