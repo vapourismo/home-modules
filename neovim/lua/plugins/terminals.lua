@@ -1,6 +1,5 @@
 return {
     "vapourismo/terminals.nvim",
-    dir = "~/Workspaces/terminals.nvim",
     dependencies = {
         {
             "vapourismo/snacks.nvim",

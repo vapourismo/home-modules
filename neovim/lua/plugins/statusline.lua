@@ -1,6 +1,5 @@
 return {
     "vapourismo/statusline.nvim",
-    dir = "~/Workspaces/statusline.nvim",
     dependencies = {
         "nvim-tree/nvim-web-devicons",
     },

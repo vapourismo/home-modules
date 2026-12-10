@@ -1,6 +1,5 @@
 return {
     "vapourismo/winbars.lua",
-    dir = "~/Workspaces/winbars.nvim",
     opts = {
         separator = "  ",
         absolute_prefix = " ",
