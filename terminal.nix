@@ -97,8 +97,6 @@
         if set -l index (contains -i "$path" $PATH)
           set -e PATH[$index]
           set -a PATH "$path"
-        else
-          echo No
         end
       end
 
