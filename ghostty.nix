@@ -13,7 +13,7 @@
     settings = {
       theme = "Catppuccin Mocha";
       font-family = "Iosevka Term SS02";
-      font-size = 13;
+      font-size = if pkgs.stdenv.isDarwin then 13 else 11;
       font-thicken = true;
       adjust-cell-height = 3;
       adjust-cursor-thickness = 2;
