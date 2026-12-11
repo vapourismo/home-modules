@@ -20,7 +20,6 @@
       macos-option-as-alt = "left";
       quit-after-last-window-closed = true;
       window-inherit-working-directory = false;
-      window-decoration = "none";
       confirm-close-surface = false;
       auto-update = "check";
       mouse-hide-while-typing = true;
@@ -36,6 +35,9 @@
     }
     // lib.optionalAttrs pkgs.stdenv.isDarwin {
       command = "${config.programs.fish.package}/bin/fish -c nvim";
+    }
+    // lib.optionalAttrs pkgs.stdenv.isLinux {
+      window-decoration = "none";
     };
   };
 }
