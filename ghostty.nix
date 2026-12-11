@@ -1,4 +1,9 @@
-{ config, ... }:
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}:
 {
   programs.ghostty = {
     enable = true;
@@ -18,7 +23,6 @@
       confirm-close-surface = false;
       auto-update = "check";
       mouse-hide-while-typing = true;
-      command = "${config.programs.fish.package}/bin/fish -c nvim";
       keybind = [
         "cmd+q=close_surface"
         "cmd+shift+,=reload_config"
@@ -28,6 +32,9 @@
         "alt+tab=goto_window:next"
         "alt+shift+tab=goto_window:previous"
       ];
+    }
+    // lib.optionalAttrs pkgs.stdenv.isDarwin {
+      command = "${config.programs.fish.package}/bin/fish -c nvim";
     };
   };
 }
