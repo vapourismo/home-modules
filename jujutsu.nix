@@ -239,6 +239,13 @@
           "fish"
           "${./scripts/jj-workspace-run.fish}"
         ];
+        "wshell" = [
+          "util"
+          "exec"
+          "--"
+          "fish"
+          "${./scripts/jj-workspace-shell.fish}"
+        ];
         "wcodex" = [
           "util"
           "exec"
