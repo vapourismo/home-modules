@@ -87,7 +87,7 @@ return {
             function() Snacks.picker.pickers() end
         },
         {
-            "<D-b>",
+            "<D-e>",
             function() Snacks.explorer() end,
             mode = { "n", "v", "t", "i" }
         },
