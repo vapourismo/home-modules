@@ -23,6 +23,7 @@
     let
       personalHome = {
         imports = [
+          ./antigravity.nix
           ./cargo.nix
           ./codex.nix
           ./common-packages.nix
@@ -77,6 +78,7 @@
     in
     {
       homeModules = {
+        antigravity = import ./antigravity.nix;
         cargo = import ./cargo.nix;
         common-packages = import ./common-packages.nix;
         darwin-defaults = import ./darwin-defaults.nix;

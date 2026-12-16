@@ -2,6 +2,6 @@
   programs.codex = {
     enable = true;
     package = null;
-    context = ./codex-agents.md;
+    context = ./agent-instructions.md;
   };
 }
